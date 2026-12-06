@@ -1,0 +1,4 @@
+*
+!.gitignore
+!/food-images/
+!/food-images/**

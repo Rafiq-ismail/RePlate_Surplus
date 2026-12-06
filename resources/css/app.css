@@ -1,0 +1,481 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
+
+
+/* ============================== */
+/*          DASHBOARD UI          */
+/* ============================== */
+
+/* MAIN CONTAINER */
+.dashboard-container {
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+/* BLURRED BACKGROUND */
+.dashboard-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.dashboard-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(15px);
+    transform: scale(1.05);
+}
+
+/* DARK OVERLAY */
+.dashboard-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(0, 0, 0, 0.40);
+}
+
+/* DASHBOARD HEADER */
+.dashboard-header {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.dashboard-header p {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.90);
+}
+
+/* DASHBOARD GREETING */
+.dashboard-welcome {
+    color: white;
+}
+
+.dashboard-username {
+    color: #F2B544;
+}
+
+/* DASHBOARD BANNERS */
+.dashboard-banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 700px;
+    margin-top: 24px;
+    padding: 32px;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background-size: cover;
+    background-position: center;
+}
+
+/* STUDENT DASHBOARD BACKGROUND */
+.student-banner {
+    background-image:
+        url("http://localhost:8000/images/dashboard-hero.jpg");
+}
+
+/* VENDOR DASHBOARD BACKGROUND */
+.vendor-banner {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        url("http://localhost:8000/images/vendor-dashboard-bg.jpg");
+}
+
+/* ADMIN DASHBOARD BACKGROUND */
+.admin-banner {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        url("http://localhost:8000/images/admin-dashboard-bg.jpg");
+}
+
+/* BANNER HEADINGS */
+.dashboard-banner h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+/* BANNER DESCRIPTIONS */
+.dashboard-banner p {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.90);
+}
+
+/* DASHBOARD BUTTON GROUP */
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* DASHBOARD BUTTONS */
+.dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    background: transparent;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 200ms ease, transform 200ms ease;
+}
+
+/* BUTTON HOVER */
+.dashboard-btn:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+/* BUTTON CLICK */
+.dashboard-btn:active {
+    transform: scale(0.97);
+}
+
+/* BUTTON FOCUS */
+.dashboard-btn:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+/* DASHBOARD RESPONSIVE */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-banner {
+        height: 500px;
+        padding: 24px;
+    }
+
+    .dashboard-actions {
+        gap: 10px;
+    }
+
+    .dashboard-btn {
+        padding: 10px 16px;
+    }
+    
+}
+
+/* ============================== */
+/*          MARKETPLACE UI        */
+/* ============================== */
+
+/* MARKETPLACE FOOD IMAGES */
+.food-image {
+    position: relative;
+    height: 176px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+/* FOOD IMAGE BY NAME */
+.nasi-ayam-kunyit {
+    background-image: url("http://127.0.0.1:8000/images/food/nasi-ayam-kunyit.jpg");
+}
+
+.vegetable-fried-rice {
+    background-image: url("http://127.0.0.1:8000/images/food/vegetable-fried-rice.jpg");
+}
+
+.assorted-fresh-pastries {
+    background-image: url("http://127.0.0.1:8000/images/food/assorted-pastries.jpg");
+}
+
+.chicken-sandwich-box {
+    background-image: url("http://127.0.0.1:8000/images/food/chicken-sandwich-box.jpg");
+}
+
+.curry-puff-bundle-3-pcs {
+    background-image: url("http://127.0.0.1:8000/images/food/curry-puff-bundle.jpg");
+}
+
+.iced-lemon-tea-large {
+    background-image: url("http://127.0.0.1:8000/images/food/iced-lemon-tea.jpg");
+}
+
+/* MARKETPLACE CARD HOVER */
+.marketplace-card {
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.marketplace-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* FOOD IMAGE ZOOM */
+.food-image {
+    position: relative;
+    overflow: hidden;
+}
+
+/* IMAGE LAYER */
+.food-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-position: center;
+    background-size: cover;
+    transition: transform 400ms ease;
+}
+
+/* ZOOM ON HOVER */
+.marketplace-card:hover .food-image::before {
+    transform: scale(1.12);
+}
+
+/* KEEP BADGES ABOVE IMAGE */
+.food-image span {
+    z-index: 1;
+}
+
+/* MARKETPLACE FOOD DETAIL IMAGES */
+.nasi-ayam-kunyit,
+.vegetable-fried-rice,
+.assorted-fresh-pastries,
+.chicken-sandwich-box,
+.curry-puff-bundle-3-pcs,
+.iced-lemon-tea-large {
+    background-size: cover;
+    background-position: center;
+}
+
+/* ============================== */
+/*          STUDENT UI             */
+/* ============================== */
+
+/* STUDENT RESERVATION */
+.student-reservation-title {
+    color: #F2B544;
+}
+
+/* PICKUP VERIFICATION BOX */
+.student-verification-box {
+    background-color: #EAF2E8;
+    border: 1px solid #D5E5D2;
+    border-radius: 12px;
+}
+
+/* RESERVATION BUTTON SIZE */
+.student-reservations [data-flux-button],
+.student-reservations [data-flux-badge] {
+    min-width: 90px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* RESERVE FOOD PAGE */
+.student-reserve-title {
+    color: #F2B544;
+}
+
+/* RESERVE FOOD FORM */
+.student-reserve-form {
+    padding: 28px;
+    border: 1px solid #E8A23A;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+}
+
+/* RESERVE FOOD BUTTONS */
+.student-reserve-form [data-flux-button] {
+    border: 1px solid #E8A23A;
+    border-radius: 8px;
+}
+
+/* STUDENT RESERVE FOOD INPUT FIELDS */
+.student-reserve-form input,
+.student-reserve-form select {
+    background-color: #f3f2f2;
+    -webkit-text-fill-color: #000000;
+}
+
+/* ============================== */
+/*          VENDOR UI             */
+/* ============================== */
+
+/* VENDOR LISTING TABLE COLORS */
+.vendor-listing-header {
+    background-color: #234D37;
+}
+
+.vendor-listing-header th {
+    color: #FFFFFF;
+}
+
+.vendor-listing-body {
+    background-color: #ffdcb9;
+}
+
+.vendor-listing-body td {
+    background-color: #ffdcb9;
+}
+
+/* VENDOR CREATE LISTING FORM */
+.vendor-create-form,
+.vendor-create-form * {
+    background-color: #ffdcb9;
+    border-radius: 14px;
+}
+
+/* CANCEL BUTTON */
+.vendor-create-cancel {
+    border: 1px solid #575252;
+    color: #000000;
+}
+
+/* VENDOR TEXT - KEEP BLACK IN BOTH MODES */
+.vendor-listing-body,
+.vendor-listing-body td,
+.vendor-listing-body td *,
+.vendor-create-form,
+.vendor-create-form label,
+.vendor-create-form p,
+.vendor-create-form span,
+.vendor-create-form button,
+.vendor-create-form select,
+.vendor-create-form option {
+    color: #000000;
+}
+
+/* VENDOR PRIMARY BUTTONS */
+.vendor-primary-btn {
+    background-color: #f0b051;
+    color: #000000;
+    box-shadow: none;
+    filter: none;
+    opacity: 1;
+}
+
+.vendor-primary-btn:hover {
+    background-color: #e2be7b;
+    color: #000000;
+    box-shadow: none;
+    filter: none;
+}
+
+/* PUBLISH BUTTON TEXT BACKGROUND */
+.vendor-primary-btn span {
+    background: transparent;
+    background-color: transparent;
+}
+
+/* VENDOR FORM INPUT BACKGROUND */
+.vendor-create-form input,
+.vendor-create-form select,
+.vendor-create-form textarea,
+.vendor-create-form [data-flux-control],
+.vendor-create-form [data-flux-input] {
+    background-color: #ffffff;
+}
+
+/* VENDOR FORM INPUT TEXT */
+.vendor-create-form input,
+.vendor-create-form select,
+.vendor-create-form textarea,
+.vendor-create-form [data-flux-control],
+.vendor-create-form [data-flux-input] {
+    color: #c03131;
+    -webkit-text-fill-color: #454545;
+}
+
+/* VENDOR FORM PLACEHOLDER */
+.vendor-create-form input::placeholder,
+.vendor-create-form textarea::placeholder {
+    -webkit-text-fill-color: #616161;
+    opacity: 1;
+}
